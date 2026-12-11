@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARSALAN — The Quiet Armor</title>
+  <meta name="description" content="A quiet portrait of Arsalan: tough on the outside, loyal and warm for the one he trusts.">
+  <meta name="theme-color" content="#050a18" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%85%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ARSALAN — The Quiet Armor" />
+  <meta property="og:description" content="Tough on the outside, loyal and warm for the one he trusts. And, secretly, her Tomato." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Google Fonts: Inter & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#040811',
+              900: '#070e1c',
+              800: '#0c162b',
+              700: '#13223f',
+            },
+            emeraldGlow: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            tealGlow: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Glassmorphism, Rich Motion, and Game Canvas Polish */
+    body {
+      background-color: #060a17;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #0F4C5C, #14b8a6, #10B981, #fda4af);
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.75);
+      z-index: 70;
+      transition: width 0.08s linear;
+    }
+
+    /* Floating Glassmorphic Sticky Navigation Pill Bar */
+    #floatingNav {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translate(-50%, 140%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 65;
+      background: rgba(8, 15, 32, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      box-shadow: 0 14px 40px -8px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    #floatingNav.nav-visible {
+      transform: translate(-50%, 0%);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-pill-link {
+      position: relative;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .nav-pill-link.active-nav {
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.28);
+    }
+
+    .nav-pill-link[data-target="love-with-hira"].active-nav {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.3);
+    }
+
+    /* Interactive Cursor Spotlight Aura */
+    #cursorAura {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(15, 76, 92, 0.06) 42%, transparent 72%);
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    /* Hero Layered Aurora Mesh */
+    .hero-aurora-mesh {
+      position: absolute;
+      inset: -4rem -2rem 0 -2rem;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 65% 48% at 50% 22%, rgba(20, 184, 166, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 48% 36% at 25% 35%, rgba(16, 185, 129, 0.12) 0%, transparent 62%),
+        radial-gradient(ellipse 48% 36% at 76% 32%, rgba(251, 113, 133, 0.09) 0%, transparent 62%);
+      animation: auroraBreath 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraBreath {
+      0% { transform: scale(1) translateY(0px); opacity: 0.85; }
+      100% { transform: scale(1.06) translateY(-10px); opacity: 1; }
+    }
+
+    /* Ambient Glowing Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(115px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.34;
+      animation: floatOrb 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    /* Glassmorphism Cards with 3D Tilt & Dynamic Specular Sheen */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(15, 32, 60, 0.72), rgba(7, 11, 25, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(45, 212, 191, 0.15);
+      box-shadow: 0 12px 38px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(52, 211, 153, 0.45), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(52, 211, 153, 0.35);
+      box-shadow: 0 20px 50px -12px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hero Kinetic Typography & Orbital Crest */
+    .title-gradient {
+      background: linear-gradient(110deg, #ffffff 10%, #5eead4 40%, #10B981 65%, #ffffff 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 240% auto;
+      animation: shimmerText 6s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    .orbit-ring-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .orbit-ring-reverse {
+      animation: spinReverse 18s linear infinite;
+    }
+
+    .crest-float {
+      animation: crestFloat 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: translate(-50%, -50%) rotate(360deg); }
+      to { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+
+    @keyframes crestFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    /* Staggered Hero Entrance */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+      filter: blur(6px);
+      animation: heroSpringIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes heroSpringIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Scroll-Triggered Reveal Classes */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(5px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Two Sides Sliding Pill Indicator */
+    #tabPillIndicator {
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease;
+    }
+
+    .panel-enter {
+      animation: panelMorphIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes panelMorphIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Trait Card Accordion Smooth Reveal */
+    .trait-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    .trait-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .trait-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Custom Game Canvas Styling */
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      touch-action: none;
+      cursor: none;
+    }
+
+    /* Game Arcade Button */
+    .game-btn {
+      background: linear-gradient(135deg, #0F4C5C 0%, #10B981 100%);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .game-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+    }
+
+    .game-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* Meter Bar Glow & Shimmer Sweep */
+    .meter-fill {
+      position: relative;
+      width: 0%;
+      background: linear-gradient(90deg, #0F4C5C, #14b8a6, #10B981);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+      transition: width 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .meter-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: translateX(-100%);
+      animation: meterShimmer 2.8s ease-in-out infinite;
+    }
+
+    @keyframes meterShimmer {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(130%); }
+    }
+
+    /* =========================================================================
+       LOVE WITH HIRA — HEARTBEAT, PULSE RINGS, RIPPLES & WAX-SEAL ENVELOPE
+       ========================================================================= */
+    .love-gradient-text {
+      background: linear-gradient(110deg, #ffffff 10%, #5eead4 38%, #fda4af 68%, #34d399 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 220% auto;
+      animation: shimmerText 6.5s linear infinite;
+    }
+
+    .heart-halo-aura {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(251, 113, 133, 0.2) 0%, rgba(45, 212, 191, 0.14) 48%, transparent 72%);
+      filter: blur(16px);
+      pointer-events: none;
+      animation: haloPulse 3.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloPulse {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      100% { transform: scale(1.14); opacity: 1; }
+    }
+
+    .tap-ripple-wave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 110px;
+      height: 110px;
+      border-radius: 9999px;
+      border: 2px solid rgba(253, 164, 175, 0.75);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.45);
+      transform: translate(-50%, -50%) scale(0.85);
+      pointer-events: none;
+      animation: tapRippleExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes tapRippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(2.45); opacity: 0; }
+    }
+
+    .heart-core-btn {
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+      animation: heartLubDub 2.2s ease-in-out infinite;
+    }
+
+    .heart-core-btn:hover {
+      filter: drop-shadow(0 0 28px rgba(251, 113, 133, 0.45)) drop-shadow(0 0 18px rgba(16, 185, 129, 0.45));
+    }
+
+    .heart-core-btn:active {
+      transform: scale(0.92);
+    }
+
+    .heart-core-btn.heart-boost {
+      animation: heartSurge 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes heartLubDub {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.08); }
+      28% { transform: scale(1.01); }
+      42% { transform: scale(1.12); }
+      65% { transform: scale(1); }
+    }
+
+    @keyframes heartSurge {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.24); }
+      70% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    .heart-pulse-ring {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      border-radius: 9999px;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      pointer-events: none;
+      animation: expandPulseRing 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .heart-pulse-ring:nth-child(2) {
+      border-color: rgba(52, 211, 153, 0.32);
+      animation-delay: 1.1s;
+    }
+
+    .heart-pulse-ring:nth-child(3) {
+      border-color: rgba(45, 212, 191, 0.25);
+      animation-delay: 2.2s;
+    }
+
+    @keyframes expandPulseRing {
+      0% { width: 96px; height: 96px; opacity: 0.75; }
+      100% { width: 245px; height: 245px; opacity: 0; }
+    }
+
+    .heart-orbit-track {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 178px;
+      height: 178px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(253, 164, 175, 0.22);
+      animation: spinSlow 16s linear infinite;
+      pointer-events: none;
+    }
+
+    .floating-heart-particle {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 30;
+      will-change: transform, opacity;
+      animation: floatHeartUp var(--dur, 2.6s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatHeartUp {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.45) rotate(0deg); }
+      15% { opacity: 0.95; }
+      55% { transform: translate3d(var(--sway-x, 18px), -95px, 0) scale(1.05) rotate(var(--rot, 10deg)); }
+      100% { opacity: 0; transform: translate3d(calc(var(--sway-x, 18px) * -0.6), -205px, 0) scale(0.75) rotate(calc(var(--rot, 10deg) * -1)); }
+    }
+
+    .heartbeat-btn {
+      background: linear-gradient(135deg, rgba(15, 76, 92, 0.95) 0%, rgba(16, 185, 129, 0.9) 55%, rgba(244, 63, 94, 0.85) 100%);
+      box-shadow: 0 8px 26px rgba(244, 63, 94, 0.22), 0 4px 18px rgba(16, 185, 129, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .heartbeat-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(244, 63, 94, 0.35), 0 6px 24px rgba(16, 185, 129, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .heartbeat-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Keepsake Secret Envelope & Wax Seal */
+    .keepsake-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, margin-top 0.45s ease;
+      margin-top: 0;
+    }
+
+    .keepsake-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 1.5rem;
+    }
+
+    .keepsake-drawer-inner {
+      overflow: hidden;
+    }
+
+    .wax-seal-badge {
+      background: radial-gradient(circle at 30% 30%, #fb7185, #be123c 75%, #881337 100%);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .wax-seal-badge.broken {
+      transform: rotate(-14deg) scale(1.08);
+    }
+
+    /* =========================================================================
+       SURPRISE QUEST FOR ARSALAN — INTERACTIVE TASKS & FINAL UNLOCK
+       ========================================================================= */
+    .quest-card {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .quest-card.quest-done {
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 14px 36px -10px rgba(16, 185, 129, 0.25);
+    }
+
+    .hold-ring-svg circle.hold-progress {
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 251.2;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    #elusiveStarBtn {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .final-surprise-box {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, margin-top 0.55s ease;
+      margin-top: 0;
+    }
+
+    .final-surprise-box.unlocked {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 1.75rem;
+    }
+
+    .final-surprise-inner {
+      overflow: hidden;
+    }
+
+    /* Design Polish */
+    body { font-family: 'Inter', sans-serif; line-height: 1.65; }
+    body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .font-display { font-weight: 600; letter-spacing: -.01em; }
+    h1.title-gradient { font-size: clamp(3.25rem, 13vw, 7.5rem); font-weight: 500; letter-spacing: .06em; line-height: 1; }
+    h1.title-gradient span.block { font-size: clamp(1.5rem, 5vw, 2.5rem); font-style: italic; font-weight: 300; letter-spacing: 0; margin-top: 1.1rem; }
+    #two-sides, #hustle-meter, #love-with-hira, #midnight-game { padding-block: clamp(3rem, 8vw, 6rem); }
+    section h2 { font-weight: 600; font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.1; }
+    section h2::after { content: ''; display: block; width: 3.5rem; height: 2px; margin-top: .9rem; background: linear-gradient(90deg, #2dd4bf, transparent); }
+    .text-center h2::after { margin-inline: auto; background: linear-gradient(90deg, transparent, #fda4af, transparent); }
+    .glass-card { border-radius: 1.75rem; }
+    #loveStageCard { background: radial-gradient(120% 80% at 50% 0%, rgba(244,63,94,.10), transparent 60%), linear-gradient(145deg, rgba(15,32,60,.72), rgba(7,11,25,.9)); }
+    .heart-core-btn svg { filter: drop-shadow(0 0 30px rgba(244,63,94,.35)); }
+    :focus-visible { outline: 2px solid #5eead4; outline-offset: 3px; border-radius: .6rem; }
+    ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: #13223f; border-radius: 9px; }
+    .love-note-swap { opacity: 0; transform: translateY(6px); }
+    .quiet-footer { text-align: center; padding: 4rem 1rem 2rem; color: #64748b; font-size: .85rem; border-top: 1px solid rgba(51,65,85,.5); margin-top: 3rem; }
+    .quiet-footer p.font-display { font-style: italic; font-weight: 300; font-size: 1.35rem; color: #cbd5e1; margin-bottom: .6rem; }
+    .game-stars { display: block; font-size: 2.6rem; letter-spacing: .15em; margin-bottom: .4rem; }
+    .game-stars i { font-style: normal; color: #334155; display: inline-block; }
+    .game-stars i.on { color: #fcd34d; text-shadow: 0 0 18px rgba(252,211,77,.7); animation: starIn .6s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes starIn { from { transform: scale(0) rotate(-120deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+    #gameOverlay { backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+    #gameOverlay.overlay-in { animation: overlayIn .5s ease both; }
+    @keyframes overlayIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+    #gameMsg .block { display: block; }
+    .score-pop { display: inline-block; animation: scorePop .35s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes scorePop { 0% { transform: scale(1); } 40% { transform: scale(1.5); color: #fff; } 100% { transform: scale(1); } }
+    #gameStart { animation: btnPulse 2.2s ease-in-out infinite; }
+    @keyframes btnPulse { 0%,100% { box-shadow: 0 6px 22px rgba(16,185,129,.32); } 50% { box-shadow: 0 6px 38px rgba(16,185,129,.7); } }
+
+    /* Scroll-led reunion scene */
+    .reunion-scene { position: relative; isolation: isolate; overflow: hidden; min-height: 275px; border: 1px solid rgba(244,114,182,.18); border-radius: 1.5rem; background: radial-gradient(ellipse at 50% 110%, rgba(45,212,191,.14), transparent 58%), linear-gradient(120deg, rgba(9,18,38,.95), rgba(28,16,39,.9)); }
+    .reunion-scene::before { content: ''; position:absolute; inset:0; opacity:.36; background-image: radial-gradient(circle at 20% 25%, #fda4af 1px, transparent 1.5px), radial-gradient(circle at 78% 32%, #5eead4 1px, transparent 1.5px), radial-gradient(circle at 50% 18%, #fff 1px, transparent 1.5px); background-size: 83px 71px, 107px 91px, 137px 113px; pointer-events:none; }
+    .reunion-track { position:relative; height:195px; max-width:650px; margin:0 auto; }
+    .reunion-person { position:absolute; bottom:65px; width:24px; height:24px; display:grid; place-items:center; will-change:transform; border-radius:50%; }
+    .reunion-boy { left:calc(50% - 160px); transform:translateX(var(--boy-shift, 0px)); }
+    .reunion-girl { right:calc(50% - 160px); transform:translateX(var(--girl-shift, 0px)); }
+    .reunion-light { position:relative; display:block; width:10px; height:10px; border-radius:50%; background:#99f6e4; box-shadow:0 0 10px 4px rgba(45,212,191,.65), 0 0 26px 10px rgba(45,212,191,.24); animation: reunionGlow 2.4s ease-in-out infinite alternate; }
+    .reunion-boy .reunion-light::after { content:''; position:absolute; top:50%; right:100%; transform:translateY(-50%); width:var(--trail-w, 28px); height:2px; border-radius:999px; background:linear-gradient(90deg, transparent, rgba(94,234,212,.65)); }
+    .reunion-girl .reunion-light { background:#fda4af; box-shadow:0 0 10px 4px rgba(251,113,133,.65), 0 0 26px 10px rgba(251,113,133,.24); animation-delay:.7s; }
+    .reunion-girl .reunion-light::after { content:''; position:absolute; top:50%; left:100%; transform:translateY(-50%); width:var(--trail-w, 28px); height:2px; border-radius:999px; background:linear-gradient(270deg, transparent, rgba(253,164,175,.65)); }
+    .reunion-ring { position:absolute; left:50%; bottom:44px; width:64px; height:64px; border-radius:9999px; border:1px dashed rgba(253,164,175,.55); box-shadow:0 0 24px rgba(45,212,191,.25); transform:translateX(-50%) scale(var(--ring-scale, .5)) rotate(var(--ring-rot, 0deg)); opacity:var(--ring-opacity, 0); pointer-events:none; transition:opacity .25s ease; }
+    @keyframes reunionGlow { from { transform:scale(.84); opacity:.78; } to { transform:scale(1.2); opacity:1; } }
+    .reunion-caption { position:relative; z-index:2; text-align:center; padding:0 1rem 1.2rem; }
+    .reunion-heart { position:absolute; left:50%; top:28px; transform:translateX(-50%) scale(var(--heart-scale,.7)); opacity:var(--heart-opacity,0); color:#fda4af; font-size:25px; text-shadow:0 0 22px rgba(251,113,133,.85); transition:opacity .25s ease; }
+    .reunion-ground { position:absolute; left:10%; right:10%; bottom:10px; height:1px; background:linear-gradient(90deg,transparent,rgba(94,234,212,.35),rgba(253,164,175,.35),transparent); }
+    .game-legend { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1rem; }
+    .game-legend span { border:1px solid rgba(148,163,184,.18); background:rgba(15,23,42,.55); border-radius:999px; padding:.35rem .7rem; font-size:.72rem; color:#cbd5e1; }
+    .game-legend .good { color:#99f6e4; border-color:rgba(45,212,191,.28); }
+    .game-legend .bad { color:#fda4af; border-color:rgba(251,113,133,.25); }
+    @media (max-width:520px) { .reunion-person { width:22px; height:22px; bottom:60px; } .reunion-boy { left:calc(50% - 112px); } .reunion-girl { right:calc(50% - 112px); } .reunion-track { height:165px; } .reunion-scene { min-height:245px; } }
+
+    @keyframes gateSealPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Full-Screen Romantic Opening Gate */
+    #openingGate {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(244, 63, 94, 0.16), transparent 58%),
+        radial-gradient(ellipse at 50% 85%, rgba(16, 185, 129, 0.16), transparent 60%),
+        rgba(5, 9, 20, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    #openingGate.gate-opened {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-seal-btn {
+      background: radial-gradient(circle at 32% 28%, rgba(251, 113, 133, 0.45), rgba(15, 76, 92, 0.85) 75%);
+      box-shadow: 0 0 36px rgba(244, 63, 94, 0.35), 0 0 22px rgba(16, 185, 129, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+      animation: gateSealPulse 2.4s ease-in-out infinite;
+    }
+
+    .gate-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 46px rgba(244, 63, 94, 0.52), 0 0 30px rgba(16, 185, 129, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Tomato Blush Stage & Floating Popups */
+    .tomato-halo {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .tomato-halo.blush-max {
+      box-shadow: 0 0 46px rgba(244, 63, 94, 0.55), inset 0 0 24px rgba(251, 113, 133, 0.35);
+      border-color: rgba(251, 113, 133, 0.85);
+    }
+
+    .tomato-float-pop {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.25rem;
+      z-index: 30;
+      animation: tomatoRise 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes tomatoRise {
+      0% { opacity: 0; transform: translateY(8px) scale(0.5) rotate(-12deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-78px) scale(1.15) rotate(14deg); }
+    }
+
+    .tomato-secret-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, margin-top 0.45s ease;
+      margin-top: 0;
+    }
+
+    .tomato-secret-drawer.unlocked {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 1.25rem;
+    }
+
+    .tomato-secret-inner {
+      overflow: hidden;
+    }
+
+    /* ===== Tomato section upgrade ===== */
+    .tomato-stage-card { background: radial-gradient(70% 60% at 50% 30%, rgba(244,63,94,.16), transparent 70%), linear-gradient(160deg, rgba(20,12,28,.85), rgba(5,10,24,.92)); box-shadow: 0 30px 80px -30px rgba(244,63,94,.35), inset 0 1px 0 rgba(255,255,255,.05); }
+    .tomato-ring { position: absolute; inset: 0; border-radius: 9999px; pointer-events: none; background: conic-gradient(from 0deg, transparent, rgba(244,63,94,.75), transparent 40%, rgba(45,212,191,.6), transparent 80%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); animation: tomatoSpin 9s linear infinite; }
+    .tomato-ring-2 { inset: -14px; opacity: .45; animation-duration: 15s; animation-direction: reverse; }
+    .tomato-orbit { position: absolute; inset: -26px; pointer-events: none; animation: tomatoSpin 18s linear infinite; }
+    .tomato-orbit i { position: absolute; font-style: normal; font-size: 15px; color: #fda4af; opacity: .85; text-shadow: 0 0 10px rgba(244,63,94,.8); }
+    .tomato-orbit i:nth-child(1) { top: 0; left: 50%; } .tomato-orbit i:nth-child(2) { bottom: 14%; right: 0; } .tomato-orbit i:nth-child(3) { bottom: 14%; left: 0; }
+    @keyframes tomatoSpin { to { transform: rotate(360deg); } }
+    .tomato-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .tomato-bg span { position: absolute; bottom: -40px; font-size: 22px; opacity: 0; animation: tomatoRise 14s linear infinite; }
+    .tomato-bg span:nth-child(1) { left: 8%; } .tomato-bg span:nth-child(2) { left: 28%; animation-delay: 3s; color: #fda4af; }
+    .tomato-bg span:nth-child(3) { left: 50%; animation-delay: 6s; } .tomato-bg span:nth-child(4) { left: 72%; animation-delay: 9s; color: #fda4af; } .tomato-bg span:nth-child(5) { left: 90%; animation-delay: 11s; }
+    @keyframes tomatoRise { 0% { transform: translateY(0) rotate(-8deg); opacity: 0; } 12% { opacity: .22; } 85% { opacity: .15; } 100% { transform: translateY(-560px) rotate(10deg); opacity: 0; } }
+    /* ===== Finale: extra attraction ===== */
+    h1.title-gradient { background-size: 220% auto; animation: heroSpringIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards, titleShift 9s ease-in-out infinite alternate; }
+    @keyframes titleShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    #scrollProgress { box-shadow: 0 0 14px rgba(45,212,191,.75); }
+    section[id]:not(#heroSection)::before { content: ''; display: block; height: 1px; max-width: 14rem; margin: 0 auto 2.5rem; background: linear-gradient(90deg, transparent, rgba(45,212,191,.55), rgba(244,63,94,.55), transparent); }
+    .glass-card { transition: box-shadow .4s ease, border-color .4s ease; }
+    .glass-card:hover { box-shadow: 0 18px 50px -22px rgba(45,212,191,.35), 0 0 0 1px rgba(45,212,191,.12); }
+    .game-btn { position: relative; overflow: hidden; }
+    .game-btn::after { content: ''; position: absolute; top: 0; left: -120%; width: 55%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-20deg); transition: left .75s ease; pointer-events: none; }
+    .game-btn:hover::after { left: 140%; }
+    #thoughtForm input:focus, #thoughtForm textarea:focus { box-shadow: 0 0 0 4px rgba(45,212,191,.16); }
+    .quiet-footer { background: radial-gradient(60% 100% at 50% 100%, rgba(244,63,94,.09), transparent); }
+    .quiet-footer p.font-display::before, .quiet-footer p.font-display::after { content: '\2665'; color: #fb7185; font-size: .8em; margin: 0 .6em; animation: footBeat 1.6s ease-in-out infinite; display: inline-block; }
+    @keyframes footBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+    /* ===== Final polish ===== */
+    section[id] { scroll-margin-top: 4.5rem; }
+    ::selection { background: rgba(244,63,94,.35); color: #fff; }
+    .tomato-halo:not(.blush-max) { animation: tomatoBreath 3.6s ease-in-out infinite; }
+    @keyframes tomatoBreath { 0%,100% { box-shadow: 0 0 28px rgba(244,63,94,.18); } 50% { box-shadow: 0 0 0 10px rgba(244,63,94,.06), 0 0 46px rgba(244,63,94,.34); } }
+    #tomatoCardContainer { background: radial-gradient(110% 70% at 0% 0%, rgba(244,63,94,.12), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(16,185,129,.10), transparent 60%), linear-gradient(150deg, rgba(15,32,60,.75), rgba(7,11,25,.92)); }
+    .quiet-footer { padding-bottom: 7rem; }
+    :focus-visible { outline: 2px solid #5eead4; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal-on-scroll { opacity: 1 !important; transform: none !important; filter: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500/30 selection:text-teal-200 relative min-h-screen">
+
+  <!-- ROMANTIC OPENING WELCOME GATE -->
+  <div id="openingGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="relative max-w-lg w-full text-center px-4 py-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/55 border border-rose-400/30 text-rose-200 text-xs font-medium tracking-[0.2em] uppercase mb-5 shadow-[0_0_24px_rgba(244,63,94,0.2)]">
+        <span class="text-rose-400 animate-pulse">♥</span>
+        <span>A Quiet Surprise Made by Hira</span>
+      </div>
+
+      <h2 id="gateTitle" class="font-display text-3xl sm:text-5xl font-bold love-gradient-text leading-tight">
+        For Arsalan
+      </h2>
+
+      <p class="mt-4 text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-md mx-auto">
+        Before the world gets loud again, take one quiet moment. Every corner of this page holds something I notice, appreciate, and keep in my heart for you.
+      </p>
+
+      <!-- Interactive Heart Seal Trigger -->
+      <div class="my-8 flex flex-col items-center justify-center">
+        <button
+          type="button"
+          onclick="enterLoveWorld()"
+          aria-label="Tap heart seal to open Arsalan's surprise page"
+          class="gate-seal-btn w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-rose-300/50 flex flex-col items-center justify-center text-white cursor-pointer select-none"
+        >
+          <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+            H <span class="text-rose-200">♥</span> A
+          </span>
+          <span class="text-[9px] uppercase tracking-[0.22em] text-teal-100/90 mt-1">
+            Tap to Open
+          </span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onclick="enterLoveWorld()"
+        class="heartbeat-btn px-7 py-3 rounded-full text-xs sm:text-sm font-semibold text-white tracking-wide cursor-pointer inline-flex items-center gap-2"
+      >
+        <span>Step Inside Our Little World</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- Floating Glassmorphic Sticky Navigation Pill Bar -->
+  <nav id="floatingNav" aria-label="Quick section navigation" class="px-2 py-1.5 rounded-full flex items-center gap-1 sm:gap-1.5 max-w-[95vw]">
+    <a href="#two-sides" data-target="two-sides" class="nav-pill-link px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+      Two Sides
+    </a>
+    <a href="#hustle-meter" data-target="hustle-meter" class="nav-pill-link px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+      Meter
+    </a>
+    <a href="#love-with-hira" data-target="love-with-hira" class="nav-pill-link px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-rose-200/90 hover:text-rose-200 whitespace-nowrap">
+      ♥ Love
+    </a>
+    <a href="#quiet-vow" data-target="quiet-vow" class="nav-pill-link px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-rose-200/90 hover:text-rose-200 whitespace-nowrap">
+      🍅 Tomato
+    </a>
+    <a href="#midnight-game" data-target="midnight-game" class="nav-pill-link px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+      Game
+    </a>
+    <span class="w-px h-4 bg-slate-700/80 mx-0.5"></span>
+    <button type="button" onclick="toggleAmbientSound()" id="floatingSoundBtn" aria-label="Toggle ambient chimes" class="px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-slate-300 hover:text-teal-200 flex items-center gap-1 whitespace-nowrap cursor-pointer">
+      <span class="sound-state-icon">🔇</span>
+      <span class="hidden sm:inline sound-state-text">Sound Off</span>
+    </button>
+  </nav>
+
+  <!-- Cursor Spotlight Aura -->
+  <div id="cursorAura"></div>
+
+  <!-- Ambient Background Orbs & Interactive Constellation Canvas -->
+  <div class="ambient-orb w-96 h-96 bg-teal-600/30 -top-20 -left-24"></div>
+  <div class="ambient-orb w-[30rem] h-[30rem] bg-emerald-700/25 top-1/2 -right-32" style="animation-delay: -5s;"></div>
+  <div class="ambient-orb w-80 h-80 bg-cyan-800/25 bottom-10 left-1/4" style="animation-delay: -9s;"></div>
+  <canvas id="bgParticles" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+    <!-- Top Navigation / Signature Header -->
+    <header class="pt-6 pb-4 flex items-center justify-between border-b border-slate-800/70 hero-stagger" style="animation-delay: 0.05s;">
+      <div class="flex items-center gap-3">
+        <div class="px-3.5 py-1.5 rounded-full bg-slate-900/85 border border-emerald-500/30 backdrop-blur-md shadow-[0_0_20px_rgba(16,185,129,0.15)] flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+          <span class="text-xs sm:text-sm font-medium tracking-wide text-teal-200">
+            Made by Hira
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleAmbientSound()" id="headerSoundBtn" aria-label="Toggle ambient chimes" class="px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/80 hover:border-teal-500/40 text-xs font-medium text-slate-300 flex items-center gap-1.5 transition cursor-pointer">
+          <span class="sound-state-icon">🔇</span>
+          <span class="sound-state-text">Sound Off</span>
+        </button>
+
+        <span class="font-display text-[11px] sm:text-xs tracking-[0.22em] uppercase text-slate-400 font-semibold hidden md:inline">
+          Interactive Edition
+        </span>
+      </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="heroSection" class="relative pt-14 pb-16 sm:pt-20 sm:pb-24 text-center max-w-3xl mx-auto">
+      <div class="hero-aurora-mesh"></div>
+
+      <!-- Corner Constellation SVG Accents -->
+      <svg class="hidden sm:block absolute top-10 left-2 w-24 h-24 text-teal-400/20 pointer-events-none" viewBox="0 0 100 100" fill="none">
+        <path d="M12 88 C24 54, 52 28, 88 12" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="12" cy="88" r="2.5" fill="currentColor" />
+        <circle cx="48" cy="46" r="2" fill="#34d399" />
+        <circle cx="88" cy="12" r="2.5" fill="currentColor" />
+      </svg>
+      <svg class="hidden sm:block absolute top-10 right-2 w-24 h-24 text-rose-300/20 pointer-events-none" viewBox="0 0 100 100" fill="none">
+        <path d="M88 88 C76 54, 48 28, 12 12" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="88" cy="88" r="2.5" fill="currentColor" />
+        <circle cx="52" cy="46" r="2" fill="#fda4af" />
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      </svg>
+
+      <!-- Floating Orbital Crest -->
+      <div id="heroCrestParallax" class="relative w-24 h-24 mx-auto mb-7 hero-stagger crest-float transition-transform duration-200 ease-out" style="animation-delay: 0.14s;">
+        <div class="orbit-ring-slow absolute top-1/2 left-1/2 w-28 h-28 rounded-full border border-dashed border-teal-400/35"></div>
+        <div class="orbit-ring-reverse absolute top-1/2 left-1/2 w-20 h-20 rounded-full border border-emerald-400/30"></div>
+        <div class="absolute inset-0 m-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F4C5C]/85 to-[#070B19] border border-emerald-400/45 shadow-[0_0_32px_rgba(16,185,129,0.32)] flex items-center justify-center text-emerald-300">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 9-7 9s-7-4-7-9V7l7-4z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Live Midnight Status Ambient Badge -->
+      <div class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-teal-400/30 text-teal-200 text-xs font-medium tracking-wide mb-5 shadow-[0_0_24px_rgba(20,184,166,0.14)]" style="animation-delay: 0.22s;">
+        <span class="w-1.5 h-1.5 rounded-full bg-teal-300 animate-ping"></span>
+        <span>Midnight Status: Quiet on the outside &bull; Steady within</span>
+      </div>
+
+      <h1 class="hero-stagger font-display text-4xl sm:text-6xl font-bold tracking-tight title-gradient leading-tight" style="animation-delay: 0.3s;">
+        ARSALAN
+        <span class="block text-2xl sm:text-4xl font-semibold mt-2 text-slate-200 tracking-normal">
+          The Quiet Armor
+        </span>
+      </h1>
+
+      <p class="hero-stagger mt-6 text-base sm:text-lg text-slate-300/90 leading-relaxed font-normal max-w-2xl mx-auto" style="animation-delay: 0.4s;">
+        Built with a steady resolve that rarely asks for applause—tough on the surface, relentless in effort, and carrying a rare, unshakeable warmth for the few who truly understand him.
+      </p>
+
+      <!-- Quick Section Jump Pills -->
+      <div class="hero-stagger mt-9 flex flex-wrap items-center justify-center gap-3" style="animation-delay: 0.5s;">
+        <a href="#two-sides" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-teal-500/40 text-sm font-medium text-slate-200 transition-all duration-300 hover:-translate-y-0.5">
+          Explore Two Sides
+        </a>
+        <a href="#hustle-meter" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-teal-500/40 text-sm font-medium text-slate-200 transition-all duration-300 hover:-translate-y-0.5">
+          Personality Meter
+        </a>
+        <a href="#love-with-hira" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-rose-400/30 hover:border-rose-400/60 text-sm font-medium text-rose-200 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-1.5">
+          <span class="text-rose-400">♥</span>
+          <span>Love With Hira</span>
+        </a>
+        <a href="#quiet-vow" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-rose-400/35 hover:border-rose-300/65 text-sm font-medium text-rose-200 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-1.5">
+          <span>🍅</span>
+          <span>Quiet Vow &amp; Tomato</span>
+        </a>
+        <a href="#midnight-game" class="game-btn px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2">
+          <span>Play Midnight Catch</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Animated Scroll-Down Pulse Indicator -->
+      <div class="hero-stagger mt-12 flex flex-col items-center gap-1.5 text-slate-500" style="animation-delay: 0.65s;">
+        <span class="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+        <div class="w-5 h-8 rounded-full border border-slate-700/80 flex justify-center p-1">
+          <span class="w-1 h-2 rounded-full bg-emerald-400 animate-bounce"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TWO SIDES OF ARSALAN -->
+    <section id="two-sides" class="py-10 sm:py-14 reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-400">Dual Nature</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+            Two Sides of Arsalan
+          </h2>
+        </div>
+
+        <!-- Animated Sliding Pill Toggle Switch -->
+        <div id="tabSwitchContainer" class="relative inline-flex p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 self-start sm:self-auto">
+          <div id="tabPillIndicator" class="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl bg-teal-500/20 border border-teal-400/35 shadow-[0_0_15px_rgba(20,184,166,0.2)] pointer-events-none"></div>
+          <button id="btnOutside" onclick="switchSide('outside')" class="relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-300 text-teal-300">
+            Outside World
+          </button>
+          <button id="btnInside" onclick="switchSide('inside')" class="relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-300 text-slate-400 hover:text-slate-200">
+            Inside Circle
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Stage -->
+      <div>
+        <!-- View 1: Outside World (The Sigma Armor) -->
+        <div id="panelOutside" class="glass-card tilt-card rounded-3xl p-6 sm:p-9 panel-enter">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-slate-800/90 border border-teal-500/30 flex items-center justify-center text-teal-400 shrink-0 transition-transform duration-500 hover:rotate-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">The Sigma Armor</h3>
+                <p class="text-sm text-slate-400">How the world sees him at first glance</p>
+              </div>
+            </div>
+            <button onclick="switchSide('inside')" class="group text-xs font-medium text-teal-400 hover:text-teal-300 flex items-center gap-1.5 self-start md:self-center">
+              <span>Look beneath the armor</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-teal-500/30 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-teal-400 font-display font-bold text-lg mb-1">01. Focused</div>
+              <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+                Keeps his head down, avoids noisy drama, and locks onto his responsibilities without needing validation.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-teal-500/30 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-teal-400 font-display font-bold text-lg mb-1">02. Tough</div>
+              <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+                Carries heavy days and long hours in silence, wearing a guarded exterior that keeps unnecessary people at a distance.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-teal-500/30 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-teal-400 font-display font-bold text-lg mb-1">03. Unshakeable</div>
+              <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+                Stands firm on his principles and boundaries—never pretending to be someone he isn't just to fit in.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-teal-500/30 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-teal-400 font-display font-bold text-lg mb-1">04. Hardworking</div>
+              <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+                Puts real sweat and endurance into his craft every single day, earning everything through grit.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Inside Circle (The Soft Heart) -->
+        <div id="panelInside" class="hidden glass-card tilt-card rounded-3xl p-6 sm:p-9 border-emerald-500/30 panel-enter">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-950/80 border border-emerald-400/35 flex items-center justify-center text-emerald-400 shrink-0 transition-transform duration-500 hover:scale-110">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">The Soft Heart</h3>
+                <p class="text-sm text-emerald-300/80">Reserved strictly for the one he truly trusts</p>
+              </div>
+            </div>
+            <button onclick="switchSide('outside')" class="group text-xs font-medium text-slate-400 hover:text-slate-200 flex items-center gap-1.5 self-start md:self-center">
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+              </svg>
+              <span>Back to Outside Armor</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            <div class="p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-emerald-400 font-display font-bold text-lg mb-1">01. Respectful</div>
+              <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                Even when guarded with the rest of the world, his tone softens into genuine respect and care where his heart belongs.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-emerald-400 font-display font-bold text-lg mb-1">02. Deeply Loyal</div>
+              <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                Doesn't give trust easily—but once he lets someone in, his loyalty runs quiet, steady, and deep.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-emerald-400 font-display font-bold text-lg mb-1">03. Honest</div>
+              <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                Never hides behind polished lies; speaks his truth plainly, even when sharing his struggles or vulnerabilities.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-emerald-400 font-display font-bold text-lg mb-1">04. Thoughtful</div>
+              <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                Remembers the smallest details, protects boundaries, and cares far more deeply than his quiet words ever let on.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NIGHT OWL & HUSTLE METER -->
+    <section id="hustle-meter" class="py-10 sm:py-14 reveal-on-scroll">
+      <div class="mb-8">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-400">Core Frequencies</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+          Night Owl &amp; Hustle Meter
+        </h2>
+        <p class="text-sm text-slate-400 mt-1.5">
+          Tap any trait card below to unlock a personal note behind the metric.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Trait 1 -->
+        <div onclick="toggleTrait(0)" class="glass-card tilt-card rounded-2xl p-5 sm:p-6 cursor-pointer select-none group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <span class="relative w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300">
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping opacity-75"></span>
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-lg text-white group-hover:text-teal-300 transition">Late-Night Thinker</h3>
+            </div>
+            <span class="meter-counter font-display text-sm font-bold text-emerald-400" data-count="96">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-3">
+            <div class="meter-fill h-full rounded-full" data-target="96%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Mind sharpest when the city goes quiet</span>
+            <span id="trait-hint-0" class="text-teal-400 font-medium transition-transform duration-300">Tap to reveal +</span>
+          </div>
+          <div id="trait-drawer-0" class="trait-drawer">
+            <div class="trait-drawer-inner">
+              <div class="mt-4 pt-3.5 border-t border-slate-800/80 text-sm text-slate-200/90 leading-relaxed">
+                When everyone else is asleep, his mind is still wide awake—processing life, responsibilities, and quiet thoughts he rarely says out loud during the day.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trait 2 -->
+        <div onclick="toggleTrait(1)" class="glass-card tilt-card rounded-2xl p-5 sm:p-6 cursor-pointer select-none group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <span class="relative w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300">
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-lg text-white group-hover:text-teal-300 transition">Workshop Grit</h3>
+            </div>
+            <span class="meter-counter font-display text-sm font-bold text-emerald-400" data-count="100">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-3">
+            <div class="meter-fill h-full rounded-full" data-target="100%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Real hands-on endurance, zero shortcuts</span>
+            <span id="trait-hint-1" class="text-teal-400 font-medium transition-transform duration-300">Tap to reveal +</span>
+          </div>
+          <div id="trait-drawer-1" class="trait-drawer">
+            <div class="trait-drawer-inner">
+              <div class="mt-4 pt-3.5 border-t border-slate-800/80 text-sm text-slate-200/90 leading-relaxed">
+                Long hours, grease-stained hands, and relentless patience—he never complains about hard work and stands on his own two feet with quiet dignity.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trait 3 -->
+        <div onclick="toggleTrait(2)" class="glass-card tilt-card rounded-2xl p-5 sm:p-6 cursor-pointer select-none group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <span class="relative w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300">
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-lg text-white group-hover:text-teal-300 transition">Unfiltered Honesty</h3>
+            </div>
+            <span class="meter-counter font-display text-sm font-bold text-emerald-400" data-count="94">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-3">
+            <div class="meter-fill h-full rounded-full" data-target="94%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Direct words without fake sugarcoating</span>
+            <span id="trait-hint-2" class="text-teal-400 font-medium transition-transform duration-300">Tap to reveal +</span>
+          </div>
+          <div id="trait-drawer-2" class="trait-drawer">
+            <div class="trait-drawer-inner">
+              <div class="mt-4 pt-3.5 border-t border-slate-800/80 text-sm text-slate-200/90 leading-relaxed">
+                What you see is truly what you get. He doesn't wear masks or make hollow promises—his honesty is rare, raw, and deeply grounding.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trait 4 -->
+        <div onclick="toggleTrait(3)" class="glass-card tilt-card rounded-2xl p-5 sm:p-6 cursor-pointer select-none group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <span class="relative w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300">
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </span>
+              <h3 class="font-display font-semibold text-lg text-white group-hover:text-teal-300 transition">Quiet Strength</h3>
+            </div>
+            <span class="meter-counter font-display text-sm font-bold text-emerald-400" data-count="98">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden mb-3">
+            <div class="meter-fill h-full rounded-full" data-target="98%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Calm resilience under heavy storms</span>
+            <span id="trait-hint-3" class="text-teal-400 font-medium transition-transform duration-300">Tap to reveal +</span>
+          </div>
+          <div id="trait-drawer-3" class="trait-drawer">
+            <div class="trait-drawer-inner">
+              <div class="mt-4 pt-3.5 border-t border-slate-800/80 text-sm text-slate-200/90 leading-relaxed">
+                Even when carrying exhaustion or silent battles, he never takes his pain out on the one he respects—holding steady with rare composure.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Chapter Divider -->
+    <div class="my-4 flex items-center justify-center gap-4 opacity-75">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-teal-500/30 to-rose-400/30"></div>
+      <span class="text-rose-300/80 text-xs tracking-[0.28em] uppercase font-display">♥</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-teal-500/30 to-rose-400/30"></div>
+    </div>
+
+    <!-- 4. LOVE WITH HIRA -->
+    <section id="love-with-hira" class="py-10 sm:py-14 reveal-on-scroll">
+      <div id="loveStageCard" class="glass-card rounded-3xl p-6 sm:p-10 border-rose-400/20 relative overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-rose-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-10 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Floating Hearts Container -->
+        <div id="floatingHeartsLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+        <!-- Section Header -->
+        <div class="relative z-10 text-center max-w-2xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-950/45 border border-rose-400/25 text-rose-200 text-[11px] font-semibold uppercase tracking-[0.22em]">
+            <span>Chapter III &bull; The Bond</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold love-gradient-text mt-3">
+            Love With Hira
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300/85 mt-2 leading-relaxed">
+            Tap the glowing heart below to send a pulse, release floating warmth, and cycle through quiet notes written just for you.
+          </p>
+        </div>
+
+        <!-- Central Interactive Animated Glowing Heart Centerpiece -->
+        <div class="relative z-10 my-9 sm:my-11 flex flex-col items-center justify-center">
+          <div id="heartStageCenter" class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+            <div class="heart-halo-aura"></div>
+            <div class="heart-pulse-ring"></div>
+            <div class="heart-pulse-ring"></div>
+            <div class="heart-pulse-ring"></div>
+
+            <div class="heart-orbit-track">
+              <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-rose-300 shadow-[0_0_12px_#fda4af]"></span>
+              <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-emerald-300 shadow-[0_0_12px_#6ee7b7]"></span>
+              <span class="absolute top-1/2 -left-1.5 -translate-y-1/2 w-2 h-2 rounded-full bg-teal-300 shadow-[0_0_10px_#5eead4]"></span>
+            </div>
+
+            <button
+              id="interactiveHeartBtn"
+              type="button"
+              onclick="triggerHeartPulse(event)"
+              aria-label="Tap heart to cycle love notes"
+              class="heart-core-btn relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center focus:outline-none cursor-pointer select-none"
+            >
+              <svg class="w-full h-full drop-shadow-[0_0_22px_rgba(244,63,94,0.38)]" viewBox="0 0 120 110" fill="none">
+                <defs>
+                  <linearGradient id="dualHeartGrad" x1="10" y1="10" x2="110" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#10B981" />
+                    <stop offset="48%" stop-color="#2DD4BF" />
+                    <stop offset="76%" stop-color="#FB7185" />
+                    <stop offset="100%" stop-color="#FDA4AF" />
+                  </linearGradient>
+                  <linearGradient id="dualHeartInner" x1="20" y1="15" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="rgba(16, 185, 129, 0.35)" />
+                    <stop offset="100%" stop-color="rgba(244, 63, 94, 0.38)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M60 99C60 99 12 69.5 12 36.5C12 21.8 23.6 10 38 10C47.2 10 55.3 14.8 60 22.1C64.7 14.8 72.8 10 82 10C96.4 10 108 21.8 108 36.5C108 69.5 60 99 60 99Z"
+                  fill="url(#dualHeartInner)"
+                  stroke="url(#dualHeartGrad)"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M60 90C60 90 21 65.5 21 38C21 26.8 29.8 18 40.5 18C48.1 18 54.9 22.1 60 28.4C65.1 22.1 71.9 18 79.5 18C90.2 18 99 26.8 99 38C99 65.5 60 90 60 90Z"
+                  stroke="rgba(255, 255, 255, 0.25)"
+                  stroke-width="1.1"
+                  stroke-dasharray="3 3"
+                />
+              </svg>
+
+              <div class="absolute inset-0 flex flex-col items-center justify-center pt-1 pointer-events-none">
+                <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                  H <span class="text-rose-300">♥</span> A
+                </span>
+                <span class="text-[9px] uppercase tracking-[0.2em] text-teal-200/85 mt-0.5">
+                  Tap Heart
+                </span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Cycling Tender Love Note Display -->
+          <div class="mt-4 max-w-xl mx-auto text-center px-4">
+            <div class="min-h-[3.75rem] flex items-center justify-center">
+              <p id="loveNoteText" class="font-display text-base sm:text-xl font-medium text-slate-100 leading-relaxed transition-all duration-300">
+                “Day by day, the armor softened into quiet care.”
+              </p>
+            </div>
+            <div class="mt-2 flex items-center justify-center gap-1.5" id="loveNoteDots">
+              <span class="w-2 h-2 rounded-full bg-rose-400 transition-all duration-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-600 transition-all duration-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-600 transition-all duration-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-600 transition-all duration-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-600 transition-all duration-300"></span>
+            </div>
+          </div>
+
+          <!-- Interactive Action Buttons & Counter -->
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="sendHeartbeatShower()"
+              class="heartbeat-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white flex items-center gap-2 cursor-pointer"
+            >
+              <span class="text-rose-200 animate-pulse">♥</span>
+              <span>Send a Heartbeat</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="toggleKeepsakeEnvelope()"
+              class="px-5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-rose-400/35 hover:border-rose-300/60 text-xs sm:text-sm font-medium text-rose-100 flex items-center gap-2.5 transition cursor-pointer"
+            >
+              <span id="waxSealBadge" class="wax-seal-badge w-5 h-5 rounded-full text-[9px] font-display font-bold text-white flex items-center justify-center">H♥A</span>
+              <span id="envelopeBtnLabel">Open Keepsake Letter</span>
+            </button>
+
+            <div class="px-4 py-2 rounded-xl bg-slate-950/75 border border-rose-400/25 text-xs text-slate-300 flex items-center gap-2">
+              <span class="text-rose-400">♥</span>
+              <span>Heartbeats Sent:</span>
+              <span id="heartbeatCounter" class="font-display font-bold text-rose-300 text-sm">1</span>
+            </div>
+          </div>
+
+          <!-- Interactive Wax-Sealed Secret Keepsake Letter -->
+          <div id="keepsakeDrawer" class="keepsake-drawer w-full max-w-2xl mx-auto px-2">
+            <div class="keepsake-drawer-inner">
+              <div class="rounded-2xl bg-gradient-to-br from-rose-950/55 via-slate-950/85 to-teal-950/55 border border-rose-300/30 p-5 sm:p-7 text-left shadow-[0_14px_40px_rgba(0,0,0,0.6)]">
+                <div class="flex items-center justify-between border-b border-rose-300/15 pb-3 mb-3">
+                  <span class="text-[11px] uppercase tracking-[0.22em] text-rose-300/90 font-semibold">For Arsalan &bull; Quiet Note</span>
+                  <span class="font-display italic text-xs text-teal-200/80">Sealed with respect</span>
+                </div>
+                <p class="font-display text-base sm:text-lg text-slate-100 leading-relaxed">
+                  “You carry so much without ever asking anyone to lighten your load. Even when the nights run late and words stay few, I see the effort, the honesty, and the quiet heart behind the armor. Always wishing you calm mornings, easy breathing, and peace.”
+                </p>
+                <div class="mt-4 text-right font-display italic text-sm text-rose-200">
+                  — Made with care by Hira ♥
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll-driven reunion scene -->
+        <div class="relative z-10 mt-8 mb-7 reunion-scene" id="reunionScene" aria-label="Two soft glowing lights move toward each other as you scroll">
+          <div class="reunion-track">
+            <div class="reunion-heart" id="reunionHeart" aria-hidden="true">♥</div>
+            <div class="reunion-ring" id="reunionRing" aria-hidden="true"></div>
+            <div class="reunion-person reunion-boy" id="reunionBoy" aria-hidden="true"><span class="reunion-light"></span></div>
+            <div class="reunion-person reunion-girl" id="reunionGirl" aria-hidden="true"><span class="reunion-light"></span></div>
+            <div class="reunion-ground"></div>
+          </div>
+          <div class="reunion-caption">
+            <p class="text-[10px] uppercase tracking-[.25em] text-rose-200/75">A little closer, with every heartbeat</p>
+            <p class="font-display text-sm sm:text-base text-slate-100 mt-1">Some distances become smaller when two people keep choosing to meet halfway.</p>
+          </div>
+        </div>
+
+        <!-- 3 Glassmorphic Memory / Moment Cards -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-4">
+          <div class="glass-card tilt-card rounded-2xl p-5 border-teal-500/20 hover:border-rose-400/35 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-300 font-display text-sm font-bold">
+                01
+              </span>
+              <span class="text-rose-300/70 group-hover:text-rose-400 group-hover:scale-125 transition-all duration-300">♥</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white group-hover:text-teal-200 transition">
+              The Quiet Shift
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300/85 mt-2 leading-relaxed">
+              How walls built over years slowly lowered day by day—turning guarded silence into genuine respect, warmth, and steady care.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-2xl p-5 border-rose-400/20 hover:border-rose-400/40 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300 font-display text-sm font-bold">
+                02
+              </span>
+              <span class="text-rose-300/70 group-hover:text-rose-400 group-hover:scale-125 transition-all duration-300">♥</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white group-hover:text-rose-200 transition">
+              Unspoken Understanding
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300/85 mt-2 leading-relaxed">
+              Knowing the person behind the armor without needing a thousand explanations—recognizing the small gestures, the pauses, and the loyalty that never needs to announce itself.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-2xl p-5 border-emerald-500/20 hover:border-emerald-400/40 group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 font-display text-sm font-bold">03</span>
+              <span class="text-rose-300/70 group-hover:text-rose-400 group-hover:scale-125 transition-all duration-300">♥</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white group-hover:text-emerald-200 transition">A Safe Place</h3>
+            <p class="text-xs sm:text-sm text-slate-300/85 mt-2 leading-relaxed">
+              A place where he can set the weight down, speak plainly, and be exactly who he is without defending it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5. THE QUIET VOW & TOMATO (Deep Loyalty & Cute Nickname Tribute) -->
+    <section id="quiet-vow" class="py-10 sm:py-14 reveal-on-scroll">
+      <div id="tomatoCardContainer" class="glass-card rounded-3xl p-6 sm:p-10 border-rose-400/25 relative overflow-hidden">
+        <div class="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-rose-500/12 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="tomato-bg" aria-hidden="true"><span>🍅</span><span>♥</span><span>🍅</span><span>♥</span><span>🍅</span></div>
+        <!-- Floating Tomato & Heart Burst Layer -->
+        <div id="tomatoBurstLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+        <!-- Section Header -->
+        <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 pb-7 border-b border-slate-800/80">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-950/55 border border-rose-400/30 text-rose-200 text-[11px] font-semibold uppercase tracking-[0.22em]">
+              <span>🍅 Inner Circle Exclusive</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
+              The Quiet Armor &amp; My <span class="text-rose-300">Tomato</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300/85 mt-2 max-w-2xl leading-relaxed">
+              To the rest of the world, he is composed, guarded, and unshakeable. Only in the quiet corner where trust lives does the tough shield soften into the sweetest nickname only I get to call him.
+            </p>
+          </div>
+
+          <!-- Interactive Tomato Tap Counter Badge -->
+          <button
+            type="button"
+            onclick="boopTomato()"
+            id="tomatoTapBtn"
+            class="self-start md:self-auto px-4 py-2.5 rounded-2xl bg-gradient-to-r from-rose-950/90 to-slate-900/90 hover:from-rose-900/80 hover:to-slate-800 border border-rose-400/40 text-xs sm:text-sm font-medium text-rose-100 flex items-center gap-2.5 shadow-[0_0_24px_rgba(244,63,94,0.18)] transition-all duration-300 active:scale-95 cursor-pointer select-none"
+          >
+            <span id="tomatoIcon" class="text-xl inline-block transition-transform duration-300">🍅</span>
+            <div class="text-left">
+              <div id="tomatoMoodBadge" class="text-[10px] uppercase tracking-widest text-rose-300/90">Stage 1 &bull; Calm Sigma</div>
+              <div class="font-display font-bold text-white text-xs sm:text-sm">Blush Meter: <span id="tomatoBlushCount" class="text-rose-300">20%</span></div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Interactive Dual-Identity Card: Armor vs Tomato -->
+        <div class="relative z-10 mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: Interactive Tomato Blush & Quote Stage -->
+          <div class="lg:col-start-3 lg:col-span-8 rounded-3xl tomato-stage-card border border-rose-400/30 p-7 sm:p-10 flex flex-col justify-between text-center">
+            <div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] font-semibold">
+                <span class="text-teal-300/85">Only Hira Knows</span>
+                <span id="tomatoLevelTag" class="text-rose-300">🛡 Armor On</span>
+              </div>
+
+              <!-- Live Blush Thermometer Bar -->
+              <div class="mt-3 w-full h-2 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
+                <div id="tomatoBlushBar" class="h-full rounded-full bg-gradient-to-r from-teal-400 via-rose-400 to-rose-500 transition-all duration-500" style="width: 20%;"></div>
+              </div>
+
+              <div class="my-8 flex justify-center">
+                <div class="relative w-48 h-48 flex items-center justify-center">
+                  <span class="tomato-ring" aria-hidden="true"></span>
+                  <span class="tomato-ring tomato-ring-2" aria-hidden="true"></span>
+                  <span class="tomato-orbit" aria-hidden="true"><i>&hearts;</i><i>🍅</i><i>&hearts;</i></span>
+                <button
+                  type="button"
+                  id="tomatoCenterOrb"
+                  onclick="boopTomato()"
+                  aria-label="Tap Tomato nickname emblem to raise blush meter"
+                  class="tomato-halo w-32 h-32 rounded-full bg-gradient-to-br from-rose-500/25 via-rose-900/35 to-emerald-900/30 border border-rose-400/40 flex flex-col items-center justify-center shadow-[0_0_32px_rgba(244,63,94,0.22)] hover:scale-105 active:scale-95 transition-transform duration-300 cursor-pointer"
+                >
+                  <span id="tomatoMainEmoji" class="text-6xl transition-transform duration-300">🍅</span>
+                  <span class="text-[9px] uppercase tracking-[0.2em] text-rose-200 mt-1 font-semibold">Tap Me</span>
+                </button>
+                </div>
+              </div>
+              <p id="tomatoQuoteText" class="font-display italic text-lg sm:text-2xl text-rose-100 leading-relaxed min-h-[4.5rem] max-w-xl mx-auto flex items-center justify-center transition-opacity duration-200">
+                “Serious face to the whole world, but turns into the cutest Tomato the moment he blushes.”
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
+              <span id="tomatoHintFooter">Tap 🍅 4 more times to reach 100% Full Tomato Mode</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Secret 100% Full Tomato Surprise Vault -->
+        <div id="tomatoSecretVault" class="tomato-secret-drawer relative z-10">
+          <div class="tomato-secret-inner">
+            <div class="rounded-2xl bg-gradient-to-r from-rose-950/85 via-slate-900/95 to-emerald-950/80 border border-rose-400/45 p-5 sm:p-6 shadow-[0_0_36px_rgba(244,63,94,0.28)]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-rose-400/20">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">🍅✨</span>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-300">100% Full Tomato Mode Unlocked</span>
+                </div>
+                <span class="font-display italic text-xs text-teal-200">Verified by Hira</span>
+              </div>
+              <p class="font-display text-base sm:text-lg text-white mt-3 leading-relaxed">
+                “Official Confession: The world gets the armor, but I get the quiet smile, the shy silence, and the softest heart behind it. Strong, serious, unshakeable—and still, always, <span class="text-rose-300 italic">my Tomato</span>. ♥”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CATCH MY HEARTBEATS — DEEP LOVE MEMORY GAME -->
+    <section id="midnight-game" class="reveal-on-scroll">
+      <div class="mb-8">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-300">Cute Love Memory Game</span>
+        <h2 class="font-display text-white mt-1">Catch My Heartbeats</h2>
+        <p class="text-sm text-slate-300/85 mt-3 max-w-2xl">
+          Guide our glowing lantern through the midnight sky. Catch <span class="text-rose-300 font-medium">Hira's Hearts</span>, <span class="text-amber-200 font-medium">Warm Chai</span>, and <span class="text-teal-300 font-medium">Soft Promises</span> to unlock sweet love notes live—while dodging <span class="text-slate-400">Sleepless Nights</span> and <span class="text-rose-400/90">Silent Distance</span>.
+        </p>
+        <div class="game-legend" aria-label="Game scoring guide">
+          <span class="good">♥ Hira's Love +3</span>
+          <span class="good">☕ Warm Chai +2</span>
+          <span class="good">✦ Soft Promise +1</span>
+          <span class="bad">☾ Sleepless Night −2</span>
+          <span class="bad">〰 Silent Stress −2</span>
+          <span class="bad">❄ Cold Distance −3</span>
+        </div>
+      </div>
+
+      <!-- Live Unlocked Love Memory Ticker During Gameplay -->
+      <div class="mb-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-rose-950/55 via-slate-900/85 to-teal-950/55 border border-rose-400/25 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-rose-400 text-base shrink-0 animate-pulse">♥</span>
+          <p id="liveLoveWhisper" class="font-display italic text-xs sm:text-sm text-rose-100 truncate">
+            Catch a heart in the sky to reveal a quiet whisper from Hira...
+          </p>
+        </div>
+        <span id="memoryCountBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 shrink-0">
+          0 Notes
+        </span>
+      </div>
+
+      <div class="glass-card p-3 sm:p-4 border-rose-400/20">
+        <div class="flex justify-between items-center px-3 py-2 text-sm text-slate-300">
+          <span>Love Score <b id="gScore" class="font-display text-rose-300 text-lg">0</b></span>
+          <span id="gTime" class="font-display text-teal-200">35s</span>
+          <span>Best <b id="gBest" class="font-display text-emerald-300 text-lg">0</b></span>
+        </div>
+        <div class="relative h-[390px] sm:h-[450px] rounded-2xl overflow-hidden bg-slate-950/70">
+          <canvas id="gameCanvas" aria-label="Catch My Heartbeats love game: collect Hira's love, warm chai and soft promises"></canvas>
+          <div id="gameOverlay" class="absolute inset-0 flex flex-col items-center justify-center text-center bg-slate-950/75 px-6">
+            <div class="text-rose-300 text-2xl mb-2">♥ ☕ ✦</div>
+            <p id="gameMsg" class="font-display text-2xl text-white mb-2">Ready to catch my heartbeats, Arsalan?</p>
+            <p class="text-xs sm:text-sm text-slate-300/80 max-w-md mb-5">Every heart you catch reveals a personal note written just for you.</p>
+            <button id="gameStart" type="button" class="heartbeat-btn px-7 py-3 rounded-xl text-sm font-semibold text-white cursor-pointer">Start Catching Hearts</button>
+          </div>
+        </div>
+        <!-- Celebratory Keepsake Unlock Banner (Appears at 25+ Points) -->
+        <div id="gameKeepsakeUnlock" class="hidden mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-rose-950/85 via-slate-900/90 to-emerald-950/75 border border-rose-400/40 shadow-[0_0_32px_rgba(244,63,94,0.24)] panel-enter">
+          <div class="flex items-start gap-3">
+            <span class="text-rose-300 text-lg mt-0.5">♥</span>
+            <div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.22em] text-rose-300">Deep Love Keepsake Unlocked</div>
+              <p class="font-display text-base sm:text-lg text-white mt-0.5">“No matter how late the night gets or how tired your shoulders feel, my heart is always cheering softly for yours. — Hira”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAVE A THOUGHT -->
+    <section id="leave-a-thought" class="reveal-on-scroll py-10 sm:py-14">
+      <div class="mb-8">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-300">Say it here</span>
+        <h2 class="font-display text-white mt-1">Leave a Thought</h2>
+        <p class="text-sm text-slate-400 mt-3 max-w-xl">A message, a memory, or something you never said out loud. It goes straight to Hira.</p>
+      </div>
+      <form id="thoughtForm" class="glass-card p-5 sm:p-7 space-y-4" novalidate>
+        <div>
+          <label for="tfName" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Your name <span class="normal-case font-normal text-slate-500">(optional)</span></label>
+          <input id="tfName" name="name" type="text" maxlength="60" autocomplete="name" class="w-full rounded-xl bg-slate-950/60 border border-slate-700/70 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-teal-400 focus:outline-none" placeholder="Anonymous is fine" />
+        </div>
+        <div>
+          <label for="tfMsg" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Your thoughts</label>
+          <textarea id="tfMsg" name="message" rows="5" maxlength="1500" required class="w-full rounded-xl bg-slate-950/60 border border-slate-700/70 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-teal-400 focus:outline-none resize-y" placeholder="Write whatever is on your mind..."></textarea>
+          <div class="text-right text-xs text-slate-500 mt-1"><span id="tfCount">0</span>/1500</div>
+        </div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <div class="flex flex-wrap items-center gap-4">
+          <button id="tfSend" type="submit" class="game-btn px-6 py-3 rounded-xl text-sm font-semibold text-white">Send my thought</button>
+          <p id="tfStatus" role="status" aria-live="polite" class="text-sm text-slate-400"></p>
+        </div>
+      </form>
+    </section>
+
+    <footer class="quiet-footer">
+      <p class="font-display">Quiet on the outside. Steady all the way through.</p>
+      <p>Made by Hira 🍅</p>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Synthesized Web Audio API Chimes (Muted by default, opt-in toggle)
+  var soundOn = false, audioCtx = null;
+  function chime(freq, dur, type, vol) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.055, audioCtx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur || 0.16));
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + (dur || 0.16));
+    } catch (e) {}
+  }
+
+  function heartbeatTone() {
+    chime(392.0, 0.14, 'sine', 0.06);
+    setTimeout(function () { chime(523.25, 0.22, 'sine', 0.065); }, 135);
+  }
+
+  // Opening Gate Dismiss + Gentle Welcome Chime & Heart Shower
+  window.enterLoveWorld = function () {
+    var gate = $('#openingGate');
+    if (gate && !gate.classList.contains('gate-opened')) {
+      gate.classList.add('gate-opened');
+      heartbeatTone();
+      setTimeout(function () {
+        if (typeof window.sendHeartbeatShower === 'function') window.sendHeartbeatShower();
+      }, 420);
+    }
+  };
+
+  window.toggleAmbientSound = function () {
+    soundOn = !soundOn;
+    document.querySelectorAll('.sound-state-icon').forEach(function (el) { el.textContent = soundOn ? '🔊' : '🔇'; });
+    document.querySelectorAll('.sound-state-text').forEach(function (el) { el.textContent = soundOn ? 'Sound On' : 'Sound Off'; });
+    if (soundOn) chime(587.33, 0.16, 'sine', 0.06);
+  };
+
+  // Scroll progress + Floating Sticky Navigation + Active Section Highlighting + Cursor Aura
+  var bar = $('#scrollProgress'), aura = $('#cursorAura'), floatingNav = $('#floatingNav');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-pill-link'));
+  var trackedSections = ['two-sides', 'hustle-meter', 'love-with-hira', 'quiet-vow', 'midnight-game'].map(function (id) { return document.getElementById(id); });
+
+  function updateScrollUI() {
+    var h = document.documentElement;
+    var top = h.scrollTop || window.scrollY;
+    bar.style.width = (top / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+
+    if (floatingNav) {
+      if (top > 280) floatingNav.classList.add('nav-visible');
+      else floatingNav.classList.remove('nav-visible');
+    }
+
+    var currentId = '';
+    var probe = top + window.innerHeight * 0.42;
+    trackedSections.forEach(function (sec) {
+      if (sec && probe >= sec.offsetTop) currentId = sec.id;
+    });
+    navLinks.forEach(function (link) {
+      if (link.dataset.target === currentId) link.classList.add('active-nav');
+      else link.classList.remove('active-nav');
+    });
+  }
+  addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  // Cursor Aura & Subtle Hero Crest Parallax
+  var heroCrest = $('#heroCrestParallax');
+  addEventListener('mousemove', function (e) {
+    aura.style.opacity = 1;
+    aura.style.left = e.clientX + 'px';
+    aura.style.top = e.clientY + 'px';
+    if (heroCrest && !reduce && window.innerWidth > 640) {
+      var ox = ((e.clientX / window.innerWidth) - 0.5) * 14;
+      var oy = ((e.clientY / window.innerHeight) - 0.5) * 10;
+      heroCrest.style.transform = 'translate3d(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px,0)';
+    }
+  });
+
+  // Animated Numeric Counters for Night Owl & Hustle Meter
+  function animateCounter(el, target) {
+    var duration = 1350, start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + '%';
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + '%';
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Reveal on scroll + meters + numeric counters
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-visible');
+      e.target.querySelectorAll('.meter-fill').forEach(function (m) { m.style.width = m.dataset.target; });
+      e.target.querySelectorAll('.meter-counter').forEach(function (c) {
+        var val = Number(c.dataset.count || 0);
+        if (reduce) c.textContent = val + '%';
+        else animateCounter(c, val);
+      });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal-on-scroll').forEach(function (el) { io.observe(el); });
+
+  // Card spotlight + gentle tilt
+  document.querySelectorAll('.glass-card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty('--mouse-x', x + 'px'); c.style.setProperty('--mouse-y', y + 'px');
+      if (c.classList.contains('tilt-card') && !reduce && c.offsetWidth < 500) {
+        c.style.transform = 'perspective(900px) rotateX(' + ((.5 - y / r.height) * 4) + 'deg) rotateY(' + ((x / r.width - .5) * 4) + 'deg)';
+      }
+    });
+    c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+  });
+
+  // Two sides toggle
+  var pill = $('#tabPillIndicator'), bO = $('#btnOutside'), bI = $('#btnInside'), pO = $('#panelOutside'), pI = $('#panelInside');
+  function placePill(btn) {
+    if (!pill || !btn) return;
+    pill.style.width = btn.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + (btn.offsetLeft - 6) + 'px)';
+  }
+  window.switchSide = function (side) {
+    if (!pO || !pI || !bO || !bI) return;
+    var out = side === 'outside', show = out ? pO : pI, hide = out ? pI : pO;
+    hide.classList.add('hidden'); show.classList.remove('hidden');
+    show.classList.remove('panel-enter'); void show.offsetWidth; show.classList.add('panel-enter');
+    bO.className = bO.className.replace(/text-(teal-300|slate-400)/, out ? 'text-teal-300' : 'text-slate-400');
+    bI.className = bI.className.replace(/text-(emerald-300|teal-300|slate-400)/, out ? 'text-slate-400' : 'text-emerald-300');
+    if (pill) pill.style.background = out ? 'rgba(20,184,166,.2)' : 'rgba(16,185,129,.22)';
+    placePill(out ? bO : bI);
+    chime(out ? 493.88 : 587.33, 0.12, 'sine', 0.045);
+  };
+  if (bO) placePill(bO);
+  addEventListener('resize', function () { if (pO) placePill(pO.classList.contains('hidden') ? bI : bO); });
+  document.fonts && document.fonts.ready.then(function () { if (pO) placePill(pO.classList.contains('hidden') ? bI : bO); });
+
+  // Trait accordions
+  window.toggleTrait = function (i) {
+    var d = $('#trait-drawer-' + i), open = d.classList.toggle('open');
+    $('#trait-hint-' + i).textContent = open ? 'Tap to close \u2212' : 'Tap to reveal +';
+    if (open) chime(659.25, 0.12, 'sine', 0.045);
+  };
+  document.querySelectorAll('[onclick^="toggleTrait"]').forEach(function (el, i) {
+    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.toggleTrait(i); } });
+  });
+
+  // Love section + Ripple Waves + Secret Keepsake Envelope
+  var notes = [
+    '\u201cDay by day, the armor softened into quiet care.\u201d',
+    '\u201cHe says little, but he remembers everything.\u201d',
+    '\u201cWith you, the silence feels like home.\u201d',
+    '\u201cStrong in the world, gentle where it matters.\u201d',
+    '\u201cSome people are loud about love. He just shows up.\u201d'
+  ];
+  var ni = 0, beats = 1, layer = $('#floatingHeartsLayer'), noteEl = $('#loveNoteText'), dotsWrap = $('#loveNoteDots'), dots = dotsWrap ? dotsWrap.children : [], cnt = $('#heartbeatCounter');
+  function spawnHeart(x, y) {
+    if (!layer) return;
+    var h = document.createElement('span'); h.className = 'floating-heart-particle';
+    h.textContent = ['\u2665', '\u2661', '\u2764'][Math.floor(Math.random() * 3)];
+    h.style.left = x + 'px'; h.style.top = y + 'px'; h.style.fontSize = (14 + Math.random() * 16) + 'px';
+    h.style.color = Math.random() > .35 ? '#fda4af' : '#6ee7b7';
+    h.style.setProperty('--dur', (2.2 + Math.random() * 1.2) + 's');
+    h.style.setProperty('--sway-x', (Math.random() * 60 - 30) + 'px');
+    h.style.setProperty('--rot', (Math.random() * 40 - 20) + 'deg');
+    layer.appendChild(h); setTimeout(function () { h.remove(); }, 3800);
+  }
+  function spawnRippleWave() {
+    var stage = $('#heartStageCenter');
+    if (!stage || reduce) return;
+    var wave = document.createElement('div');
+    wave.className = 'tap-ripple-wave';
+    stage.appendChild(wave);
+    setTimeout(function () { wave.remove(); }, 1000);
+  }
+  function burst(n, cx, cy) {
+    for (var i = 0; i < n; i++) setTimeout(function () { spawnHeart(cx + Math.random() * 120 - 60, cy + Math.random() * 30); }, i * 90);
+  }
+  function center() {
+    var btn = $('#interactiveHeartBtn');
+    if (!layer || !btn) return [150, 150];
+    var r = layer.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2];
+  }
+  window.triggerHeartPulse = function () {
+    ni = (ni + 1) % notes.length;
+    beats++;
+    if (cnt) cnt.textContent = beats;
+    if (noteEl) {
+      noteEl.classList.add('love-note-swap');
+      setTimeout(function () { noteEl.textContent = notes[ni]; noteEl.classList.remove('love-note-swap'); }, 220);
+    }
+    Array.prototype.forEach.call(dots, function (d, i) { d.className = (i === ni ? 'w-2 h-2 bg-rose-400' : 'w-1.5 h-1.5 bg-slate-600') + ' rounded-full transition-all duration-300'; });
+    var b = $('#interactiveHeartBtn');
+    if (b) { b.classList.remove('heart-boost'); void b.offsetWidth; b.classList.add('heart-boost'); }
+    spawnRippleWave();
+    heartbeatTone();
+    var c = center(); burst(6, c[0], c[1]);
+  };
+  window.sendHeartbeatShower = function () {
+    beats++;
+    if (cnt) cnt.textContent = beats;
+    var c = center(), w = layer ? layer.clientWidth : 300;
+    spawnRippleWave();
+    heartbeatTone();
+    for (var i = 0; i < 18; i++) setTimeout(function () { spawnHeart(Math.random() * w, c[1] + 60); }, i * 100);
+  };
+  window.toggleKeepsakeEnvelope = function () {
+    var drawer = $('#keepsakeDrawer'), seal = $('#waxSealBadge'), lbl = $('#envelopeBtnLabel');
+    if (!drawer) return;
+    var isOpen = drawer.classList.toggle('open');
+    if (seal) seal.classList.toggle('broken', isOpen);
+    if (lbl) lbl.textContent = isOpen ? 'Close Keepsake Letter' : 'Open Keepsake Letter';
+    if (isOpen) {
+      chime(523.25, 0.14, 'sine', 0.05);
+      setTimeout(function () { chime(659.25, 0.2, 'sine', 0.055); }, 110);
+      var c = center();
+      burst(5, c[0], c[1]);
+    }
+  };
+
+  // =========================================================================
+  // THE QUIET VOW & TOMATO NICKNAME INTERACTION (BLUSH METER & SECRET VAULT)
+  // =========================================================================
+  var tomatoStages = [
+    {
+      pct: 20,
+      mood: 'Stage 1 \u2022 Calm Sigma',
+      tag: '\ud83d\udee1 Armor On',
+      quote: '\u201cSerious face to the whole world, but turns into the cutest Tomato the moment he blushes.\u201d'
+    },
+    {
+      pct: 40,
+      mood: 'Stage 2 \u2022 Guard Slipping',
+      tag: '\ud83c\udf38 Slightly Pink',
+      quote: '\u201cTries to act all serious and quiet, yet one playful message already softens his tone.\u201d'
+    },
+    {
+      pct: 60,
+      mood: 'Stage 3 \u2022 Shy Smile',
+      tag: '\ud83d\ude0a Blushing Fast',
+      quote: '\u201cSigma armor on duty outside; shy Tomato mode unlocked only when Hira teases him.\u201d'
+    },
+    {
+      pct: 80,
+      mood: 'Stage 4 \u2022 Crimson Mode',
+      tag: '\ud83d\udd25 Almost Red',
+      quote: '\u201cNo one else would ever guess that this tough, quiet man is secretly my Tomato.\u201d'
+    },
+    {
+      pct: 100,
+      mood: 'Stage 5 \u2022 Full Tomato!',
+      tag: '\ud83c\udf45 100% Tomato',
+      quote: '\u201cThe world gets the armor, but I get the quiet smile, the shy silence, and the softest heart behind it. Always my Tomato. \u2665\u201d'
+    }
+  ];
+  var tomatoTapCount = 0;
+
+  function spawnTomatoBurst() {
+    var layerEl = $('#tomatoBurstLayer'), orb = $('#tomatoCenterOrb');
+    if (!layerEl || !orb || reduce) return;
+    var lr = layerEl.getBoundingClientRect(), or = orb.getBoundingClientRect();
+    var cx = or.left - lr.left + or.width / 2;
+    var cy = or.top - lr.top + or.height / 2;
+    var icons = ['\ud83c\udf45', '\u2665', '\u2728', '\ud83c\udf45'];
+    for (var i = 0; i < 6; i++) {
+      var p = document.createElement('span');
+      p.className = 'tomato-float-pop';
+      p.textContent = icons[i % icons.length];
+      p.style.left = (cx + (Math.random() * 90 - 45)) + 'px';
+      p.style.top = (cy + (Math.random() * 24 - 12)) + 'px';
+      layerEl.appendChild(p);
+      setTimeout(function (node) { return function () { node.remove(); }; }(p), 1400);
+    }
+  }
+
+  window.boopTomato = function () {
+    tomatoTapCount++;
+    var idx = Math.min(tomatoTapCount, tomatoStages.length - 1);
+    var st = tomatoStages[idx];
+    var cntEl = $('#tomatoBlushCount'), qEl = $('#tomatoQuoteText'), iconEl = $('#tomatoIcon');
+    var moodEl = $('#tomatoMoodBadge'), tagEl = $('#tomatoLevelTag'), barEl = $('#tomatoBlushBar');
+    var orbEl = $('#tomatoCenterOrb'), mainEmoji = $('#tomatoMainEmoji'), hintFooter = $('#tomatoHintFooter');
+    var vaultEl = $('#tomatoSecretVault');
+
+    if (cntEl) cntEl.textContent = st.pct + '%';
+    if (moodEl) moodEl.textContent = st.mood;
+    if (tagEl) tagEl.textContent = st.tag;
+    if (barEl) barEl.style.width = st.pct + '%';
+
+    if (qEl) {
+      qEl.style.opacity = '0';
+      setTimeout(function () {
+        qEl.textContent = st.quote;
+        qEl.style.opacity = '1';
+      }, 170);
+    }
+    if (iconEl) {
+      iconEl.style.transform = 'scale(1.38) rotate(-15deg)';
+      setTimeout(function () { iconEl.style.transform = 'scale(1) rotate(0deg)'; }, 260);
+    }
+    if (mainEmoji) {
+      var scaleBoost = 1 + (idx * 0.07);
+      mainEmoji.style.transform = 'scale(' + (scaleBoost + 0.18).toFixed(2) + ') rotate(10deg)';
+      setTimeout(function () { mainEmoji.style.transform = 'scale(' + scaleBoost.toFixed(2) + ') rotate(0deg)'; }, 260);
+    }
+
+    var remaining = Math.max(0, (tomatoStages.length - 1) - tomatoTapCount);
+    if (hintFooter) {
+      if (remaining > 0) {
+        hintFooter.textContent = 'Tap \ud83c\udf45 ' + remaining + ' more ' + (remaining === 1 ? 'time' : 'times') + ' to unlock the secret Tomato vault';
+      } else {
+        hintFooter.textContent = '100% Full Tomato Mode reached! Secret note unlocked below \u2665';
+      }
+    }
+
+    if (idx === tomatoStages.length - 1) {
+      if (orbEl) orbEl.classList.add('blush-max');
+      if (vaultEl && !vaultEl.classList.contains('unlocked')) {
+        vaultEl.classList.add('unlocked');
+        chime(523.25, 0.14, 'sine', 0.055);
+        setTimeout(function () { chime(659.25, 0.16, 'sine', 0.06); }, 110);
+        setTimeout(function () { chime(783.99, 0.24, 'sine', 0.065); }, 230);
+      }
+    } else {
+      chime(587.33 + idx * 45, 0.13, 'sine', 0.05);
+    }
+
+    spawnTomatoBurst();
+    var c = center();
+    burst(4, c[0], c[1]);
+  };
+
+  // Scroll-driven approach: the pair move toward the center with particle trails & blooming constellation ring
+  var reunion = $('#reunionScene'), boy = $('#reunionBoy'), girl = $('#reunionGirl'), reunionHeart = $('#reunionHeart'), reunionRing = $('#reunionRing');
+  function updateReunion() {
+    if (!reunion) return;
+    var rect = reunion.getBoundingClientRect(), vh = innerHeight || 1;
+    var progress = Math.max(0, Math.min(1, (vh * .82 - rect.top) / (vh * .72 + rect.height * .35)));
+    var distance = (innerWidth < 520 ? 48 : 76) * progress;
+    var trailWidth = Math.round(14 + progress * 34) + 'px';
+    boy.style.setProperty('--boy-shift', distance + 'px');
+    girl.style.setProperty('--girl-shift', (-distance) + 'px');
+    boy.style.setProperty('--trail-w', trailWidth);
+    girl.style.setProperty('--trail-w', trailWidth);
+    reunionHeart.style.setProperty('--heart-opacity', Math.max(0, (progress - .55) / .45));
+    reunionHeart.style.setProperty('--heart-scale', (.65 + progress * .48));
+    if (reunionRing) {
+      var ringProg = Math.max(0, (progress - .5) / .5);
+      reunionRing.style.setProperty('--ring-opacity', ringProg * 0.9);
+      reunionRing.style.setProperty('--ring-scale', (0.55 + ringProg * 0.65));
+      reunionRing.style.setProperty('--ring-rot', Math.round(progress * 120) + 'deg');
+    }
+  }
+  addEventListener('scroll', updateReunion, { passive: true });
+  addEventListener('resize', updateReunion);
+  updateReunion();
+
+  // Background constellation
+  var bg = $('#bgParticles'), bx = bg.getContext('2d'), pts = [];
+  function sizeBg() { bg.width = innerWidth; bg.height = innerHeight; }
+  sizeBg(); addEventListener('resize', sizeBg);
+  var N = innerWidth < 640 ? 32 : 60;
+  for (var i = 0; i < N; i++) pts.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+  function drawBg() {
+    bx.clearRect(0, 0, bg.width, bg.height);
+    pts.forEach(function (p, i) {
+      if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > bg.width) p.vx *= -1; if (p.y < 0 || p.y > bg.height) p.vy *= -1; }
+      bx.fillStyle = 'rgba(94,234,212,.45)'; bx.beginPath(); bx.arc(p.x, p.y, 1.2, 0, 6.3); bx.fill();
+      for (var j = i + 1; j < pts.length; j++) {
+        var q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 120) { bx.strokeStyle = 'rgba(45,212,191,' + (.12 * (1 - d / 120)) + ')'; bx.beginPath(); bx.moveTo(p.x, p.y); bx.lineTo(q.x, q.y); bx.stroke(); }
+      }
+    });
+    if (!reduce) requestAnimationFrame(drawBg);
+  }
+  drawBg();
+
+  // Midnight Catch -> Catch My Heartbeats (Cute Deep Love Memory Game)
+  var cv = $('#gameCanvas'), cx = cv.getContext('2d'), ov = $('#gameOverlay'), msg = $('#gameMsg'), gS = $('#gScore'), keepsakeBox = $('#gameKeepsakeUnlock');
+  var whisperEl = $('#liveLoveWhisper'), memBadge = $('#memoryCountBadge');
+  var dpr = Math.min(devicePixelRatio || 1, 2), W = 0, H = 0, px = 0, tx = 0, vx = 0;
+  var items = [], parts = [], pops = [], stars = [], shoots = [], fireflies = [];
+  var score = 0, best = 0, combo = 0, maxCombo = 0, tLeft = 35, state = 'idle', last = 0, spawnT = 0, shake = 0, flash = 0, flashC = '255,255,255', cd = 0, shootT = 2, sparkT = 0, vis = true, keys = {}, clock = 0, hitStop = 0, keepsakeShown = false, notesUnlocked = 0;
+  try { best = Number(localStorage.getItem('arsalan-midnight-best') || 0); } catch (e) { best = 0; }
+  var loveWhispers = [
+    '“You are my favorite calm after a long, noisy day.”',
+    '“I notice every quiet effort you never brag about.”',
+    '“Even in silence, my heart knows its way to you.”',
+    '“A cup of chai and your honest smile fix everything.”',
+    '“You don’t have to carry the whole night alone, Arsalan.”',
+    '“Tough to the world, gentle where it matters most.”',
+    '“Every heartbeat you caught here belongs to you.”'
+  ];
+  var kinds = [
+    { c: '#fda4af', v: 3, e: '\u2665', n: 'love' },
+    { c: '#fde68a', v: 2, e: '\u2615', n: 'chai' },
+    { c: '#5eead4', v: 1, e: '\u2726', n: 'promise' },
+    { c: '#64748b', v: -2, e: '\u263e', n: 'sleepless' },
+    { c: '#fb7185', v: -2, e: '\u223f', n: 'stress' },
+    { c: '#93c5fd', v: -3, e: '\u2744', n: 'distance' }
+  ];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function sizeGame() {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    px = tx = px ? Math.min(Math.max(px, 45), W - 45) : W / 2;
+    stars = []; for (var i = 0; i < 80; i++) stars.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(.3, 1.7), l: rnd(.2, 1), t: rnd(0, 6) });
+    fireflies = []; for (var f = 0; f < 16; f++) fireflies.push({ x: rnd(0, W), y: rnd(H * .35, H * .95), ph: rnd(0, 6.28), sp: rnd(.6, 1.4), r: rnd(1.2, 2.4) });
+  }
+  sizeGame(); $('#gBest').textContent = best; addEventListener('resize', sizeGame);
+  new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
+  function setX(x) { var r = cv.getBoundingClientRect(); tx = Math.min(Math.max(x - r.left, 45), W - 45); }
+  cv.addEventListener('pointermove', function (e) { setX(e.clientX); });
+  cv.addEventListener('pointerdown', function (e) { setX(e.clientX); });
+  addEventListener('keydown', function (e) { if (state !== 'idle' && state !== 'over' && e.key.indexOf('Arrow') === 0) { keys[e.key] = true; e.preventDefault(); } });
+  addEventListener('keyup', function (e) { keys[e.key] = false; });
+
+  function burst(x, y, c, n, sp) {
+    for (var i = 0; i < n; i++) { var a = rnd(0, 6.28), v = rnd(.3, 1) * sp; parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * .3, life: 0, max: rnd(.5, 1.1), c: c, r: rnd(1.5, 3.5) }); }
+  }
+  function pop(x, y, txt, c) { pops.push({ x: x, y: y, t: 0, txt: txt, c: c }); }
+  function unlockWhisper() {
+    var line = loveWhispers[notesUnlocked % loveWhispers.length];
+    notesUnlocked++;
+    if (whisperEl) whisperEl.textContent = line;
+    if (memBadge) memBadge.textContent = notesUnlocked + (notesUnlocked === 1 ? ' Note' : ' Notes');
+  }
+  function hud() {
+    gS.textContent = score;
+    gS.classList.remove('score-pop'); void gS.offsetWidth; gS.classList.add('score-pop');
+    if (score >= 25 && !keepsakeShown && keepsakeBox) {
+      keepsakeShown = true;
+      keepsakeBox.classList.remove('hidden');
+      chime(783.99, 0.25, 'sine', 0.06);
+    }
+  }
+  function showOverlay(html, btn) { msg.innerHTML = html; $('#gameStart').textContent = btn; ov.classList.remove('hidden', 'overlay-in'); void ov.offsetWidth; ov.classList.add('overlay-in'); }
+
+  function start() {
+    score = 0; combo = 0; maxCombo = 0; notesUnlocked = 0; items = []; parts = []; pops = []; tLeft = 35; spawnT = 0; cd = 3.2; state = 'count';
+    gS.textContent = 0; ov.classList.add('hidden');
+    if (whisperEl) whisperEl.textContent = 'Catch a heart in the sky to reveal a quiet whisper from Hira...';
+    if (memBadge) memBadge.textContent = '0 Notes';
+    chime(523.25, 0.14, 'sine', 0.05);
+  }
+  function end() {
+    state = 'over'; var nb = score > best; best = Math.max(best, score); try { localStorage.setItem('arsalan-midnight-best', String(best)); } catch (e) {} $('#gBest').textContent = best;
+    var r = score >= 36 ? 3 : score >= 20 ? 2 : score >= 8 ? 1 : 0;
+    var st = '<span class="game-stars">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < r ? 'on' : '') + '" style="animation-delay:' + (.2 + i * .25) + 's">\u2665</i>'; }).join('') + '</span>';
+    showOverlay(st + '<span class="block">' + score + ' love points' + (nb && score ? ' \u2014 new best!' : '') + '</span><span class="block text-sm text-rose-200/85 font-normal mt-1">You unlocked ' + notesUnlocked + ' love whispers &bull; Best streak: ' + maxCombo + '</span>', 'Catch Hearts Again');
+    if (nb && score) for (var k = 0; k < 5; k++) burst(rnd(W * .2, W * .8), rnd(H * .2, H * .5), k % 2 ? '#fda4af' : '#fcd34d', 24, 220);
+  }
+
+  function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
+
+  function update(dt) {
+    clock += dt;
+    if (hitStop > 0) { hitStop -= dt; return; }
+    px += (tx - px) * Math.min(1, dt * 14); vx = tx - px;
+    if (state === 'count') { cd -= dt; if (cd <= 0) { state = 'play'; last = 0; } }
+    if (state === 'play') {
+      if (keys.ArrowLeft) tx = Math.max(45, tx - 560 * dt); if (keys.ArrowRight) tx = Math.min(W - 45, tx + 560 * dt);
+      tLeft -= dt; spawnT -= dt;
+      if (spawnT <= 0) { spawnT = Math.max(.24, .56 - (35 - tLeft) * .009); var r = Math.random(), k = r < .28 ? 0 : r < .44 ? 1 : r < .62 ? 2 : 3 + Math.floor(Math.random() * 3); items.push({ x: rnd(24, W - 24), y: -24, k: k, s: 140 + (35 - tLeft) * 4.5 + rnd(0, 50), rot: rnd(0, 6), sp: rnd(-2.6, 2.6) }); }
+      var ly = H - 44;
+      items = items.filter(function (it) {
+        it.y += it.s * dt; it.rot += it.sp * dt;
+        if (it.y > ly - 14 && it.y < ly + 22 && Math.abs(it.x - px) < 48) {
+          var kd = kinds[it.k];
+          if (kd.v > 0) {
+            combo++; maxCombo = Math.max(maxCombo, combo); var m = Math.min(4, 1 + Math.floor(combo / 5)), pts = kd.v * m; score += pts;
+            burst(it.x, it.y, kd.c, kd.v >= 2 ? 24 : 14, 175); pop(it.x, it.y - 10, '+' + pts + (m > 1 ? ' \u00d7' + m : ''), kd.c);
+            chime(kd.v >= 3 ? 783.99 : 587.33 + Math.min(combo * 22, 220), 0.14, 'sine', 0.05);
+            if (kd.v >= 3) { unlockWhisper(); if (!reduce) hitStop = 0.026; }
+            if (combo % 5 === 0) { flash = .25; flashC = '253,164,175'; pop(px, ly - 60, combo + ' hearts in a row!', '#fda4af'); }
+          } else {
+            combo = 0; score = Math.max(0, score + kd.v); shake = reduce ? 0 : 11; flash = .32; flashC = '244,63,94';
+            burst(it.x, it.y, kd.c, 16, 195); pop(it.x, it.y - 10, '\u2212' + Math.abs(kd.v) + ' ' + kd.n, kd.c);
+            chime(210, 0.2, 'triangle', 0.05);
+          }
+          hud(); return false;
+        }
+        return it.y < H + 30;
+      });
+      if (Math.abs(vx) > 6 && (sparkT -= dt) <= 0) { sparkT = .04; parts.push({ x: px + rnd(-20, 20), y: H - 38, vx: rnd(-20, 20), vy: rnd(10, 40), life: 0, max: .6, c: '#fda4af', r: 1.6 }); }
+      $('#gTime').textContent = Math.max(0, Math.ceil(tLeft)) + 's';
+      if (tLeft <= 0) end();
+    }
+    parts = parts.filter(function (q) { q.life += dt; q.vy += 380 * dt; q.x += q.vx * dt; q.y += q.vy * dt; return q.life < q.max; });
+    pops = pops.filter(function (q) { q.t += dt; return q.t < 1; });
+    shake *= Math.pow(.001, dt); flash = Math.max(0, flash - dt * 1.4);
+    if (!reduce && (shootT -= dt) <= 0) { shootT = rnd(2.5, 6); shoots.push({ x: rnd(W * .2, W), y: rnd(0, H * .35), t: 0 }); }
+    shoots = shoots.filter(function (q) { q.t += dt; q.x -= 520 * dt; q.y += 220 * dt; return q.t < .9; });
+  }
+
+  function draw() {
+    cx.save(); if (shake > .3) cx.translate(rnd(-shake, shake), rnd(-shake, shake));
+    var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#050a18'); g.addColorStop(.6, '#0a2230'); g.addColorStop(1, '#0d3a3a'); cx.fillStyle = g; cx.fillRect(-20, -20, W + 40, H + 40);
+    // aurora
+    [[.3, 'rgba(16,185,129,.16)', 0], [.7, 'rgba(45,212,191,.12)', 2]].forEach(function (a) {
+      var ax = W * a[0] + Math.sin(clock * .4 + a[2]) * W * .12, ag = cx.createRadialGradient(ax, H * .75, 0, ax, H * .75, W * .55); ag.addColorStop(0, a[1]); ag.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = ag; cx.fillRect(0, 0, W, H);
+    });
+    // moon
+    var mx = W * .82, my = H * .17, mg = cx.createRadialGradient(mx, my, 4, mx, my, 70); mg.addColorStop(0, 'rgba(254,243,199,.55)'); mg.addColorStop(1, 'rgba(254,243,199,0)'); cx.fillStyle = mg; cx.fillRect(mx - 80, my - 80, 160, 160);
+    cx.fillStyle = '#fef3c7'; cx.beginPath(); cx.arc(mx, my, 15, 0, 6.3); cx.fill(); cx.fillStyle = '#0a2230'; cx.beginPath(); cx.arc(mx + 6, my - 3, 13, 0, 6.3); cx.fill();
+    // stars
+    stars.forEach(function (q) { var y = (q.y + clock * 8 * q.l) % H; cx.globalAlpha = .35 + .65 * Math.abs(Math.sin(clock * 1.3 + q.t)); cx.fillStyle = '#e2f8f5'; cx.beginPath(); cx.arc(q.x, y, q.r, 0, 6.3); cx.fill(); });
+    // floating fireflies
+    fireflies.forEach(function (ff) {
+      var fx = (ff.x + Math.sin(clock * ff.sp + ff.ph) * 26 + W) % W;
+      var fy = ff.y + Math.cos(clock * ff.sp * .8 + ff.ph) * 14;
+      cx.globalAlpha = .22 + .55 * Math.abs(Math.sin(clock * 1.6 + ff.ph));
+      cx.fillStyle = '#a7f3d0';
+      cx.beginPath(); cx.arc(fx, fy, ff.r, 0, 6.3); cx.fill();
+    });
+    cx.globalAlpha = 1;
+    shoots.forEach(function (q) { var a = 1 - q.t / .9, l = cx.createLinearGradient(q.x, q.y, q.x + 90, q.y - 38); l.addColorStop(0, 'rgba(255,255,255,' + a + ')'); l.addColorStop(1, 'rgba(255,255,255,0)'); cx.strokeStyle = l; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(q.x, q.y); cx.lineTo(q.x + 90, q.y - 38); cx.stroke(); });
+    // items
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    items.forEach(function (it) {
+      var kd = kinds[it.k];
+      for (var t = 1; t <= 3; t++) { cx.globalAlpha = .13 / t; cx.fillStyle = kd.c; cx.font = (24 - t * 3) + 'px sans-serif'; cx.fillText(kd.e, it.x, it.y - t * 13); }
+      cx.globalAlpha = 1; cx.save(); cx.translate(it.x, it.y); cx.rotate(it.k === 1 ? Math.sin(clock * 6 + it.rot) * .25 : it.rot); var sc = it.k === 1 ? 1 + Math.sin(clock * 9) * .08 : 1;
+      if (kd.v < 0) { cx.strokeStyle = kd.c; cx.lineWidth = 1.5; cx.globalAlpha = .55; cx.beginPath(); cx.arc(0, 0, 19 + Math.sin(clock * 5 + it.rot) * 2, 0, 6.3); cx.stroke(); cx.globalAlpha = 1; }
+      cx.scale(sc, sc); cx.shadowColor = kd.c; cx.shadowBlur = kd.v < 0 ? 11 : 20; cx.fillStyle = kd.c; cx.font = '26px sans-serif'; cx.fillText(kd.e, 0, 0); cx.shadowBlur = 0;
+      if (kd.v < 0) { cx.font = '700 8px Inter, sans-serif'; cx.fillStyle = '#e2e8f0'; cx.fillText(kd.n.toUpperCase(), 0, 28); }
+      cx.restore();
+    });
+    cx.shadowBlur = 0;
+    // lantern + warm floor reflection pool
+    var ly = H - 44, tilt = Math.max(-.3, Math.min(.3, vx * .006)), fl = 1 + Math.sin(clock * 18) * .06;
+    var floorPool = cx.createRadialGradient(px, H - 6, 4, px, H - 6, 95 * fl);
+    floorPool.addColorStop(0, 'rgba(253, 224, 71, 0.28)');
+    floorPool.addColorStop(1, 'rgba(253, 224, 71, 0)');
+    cx.fillStyle = floorPool; cx.fillRect(px - 100, H - 30, 200, 32);
+
+    var lg = cx.createRadialGradient(px, ly + 8, 2, px, ly + 8, 92 * fl); lg.addColorStop(0, 'rgba(252,211,77,.55)'); lg.addColorStop(1, 'rgba(252,211,77,0)'); cx.fillStyle = lg; cx.fillRect(px - 95, ly - 85, 190, 190);
+    cx.save(); cx.translate(px, ly - 12); cx.rotate(tilt); cx.strokeStyle = '#fcd34d'; cx.lineWidth = 2; cx.beginPath(); cx.arc(0, 0, 14, Math.PI, 0); cx.stroke();
+    cx.translate(0, 12); cx.fillStyle = '#b45309'; rr(-22, -4, 44, 8, 3); cx.fill(); cx.fillStyle = 'rgba(253,230,138,.95)'; cx.shadowColor = '#fbbf24'; cx.shadowBlur = 20; rr(-18, 4, 36, 30, 8); cx.fill(); cx.shadowBlur = 0;
+    cx.fillStyle = '#fff7d6'; cx.beginPath(); cx.ellipse(0, 20, 5 * fl, 9 * fl, 0, 0, 6.3); cx.fill(); cx.fillStyle = '#b45309'; rr(-20, 32, 40, 6, 3); cx.fill(); cx.restore();
+    // particles + pops
+    parts.forEach(function (q) { cx.globalAlpha = 1 - q.life / q.max; cx.fillStyle = q.c; cx.shadowColor = q.c; cx.shadowBlur = 8; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 6.3); cx.fill(); });
+    cx.shadowBlur = 0; cx.globalAlpha = 1;
+    pops.forEach(function (q) { cx.globalAlpha = 1 - q.t; cx.fillStyle = q.c; cx.font = '700 ' + (16 + (1 - q.t) * 6) + 'px Fraunces, serif'; cx.fillText(q.txt, q.x, q.y - q.t * 46); });
+    cx.globalAlpha = 1;
+    // time bar
+    if (state === 'play') { var f = Math.max(0, tLeft / 35), low = tLeft < 6; cx.fillStyle = 'rgba(255,255,255,.07)'; cx.fillRect(0, 0, W, 4); cx.fillStyle = low ? (Math.sin(clock * 14) > 0 ? '#fb7185' : '#f43f5e') : '#fda4af'; cx.fillRect(0, 0, W * f, 4); }
+    // streak badge
+    if (state === 'play' && combo >= 3) { cx.fillStyle = 'rgba(253,164,175,.95)'; cx.font = '600 14px Inter, sans-serif'; cx.textAlign = 'left'; cx.fillText('\u2665 love streak ' + combo + (combo >= 5 ? '  \u00d7' + Math.min(4, 1 + Math.floor(combo / 5)) : ''), 14, 24); cx.textAlign = 'center'; }
+    // countdown
+    if (state === 'count') { var n = Math.ceil(cd - .2), fr = (cd - .2) % 1, label = n <= 0 ? 'Go!' : String(n); cx.globalAlpha = Math.max(0, Math.min(1, fr * 2 + .2)); cx.fillStyle = '#fff'; cx.shadowColor = '#2dd4bf'; cx.shadowBlur = 30; cx.font = '600 ' + (60 + (1 - fr) * 50) + 'px Fraunces, serif'; cx.fillText(label, W / 2, H * .4); cx.shadowBlur = 0; cx.globalAlpha = 1; }
+    if (flash > 0) { cx.fillStyle = 'rgba(' + flashC + ',' + flash * .5 + ')'; cx.fillRect(-20, -20, W + 40, H + 40); }
+    cx.restore();
+  }
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (!vis || document.hidden) { last = t; return; }
+    var dt = Math.min((t - (last || t)) / 1000, .05); last = t; update(dt); draw();
+  }
+  requestAnimationFrame(frame);
+  $('#gameStart').addEventListener('click', start);
+})();
+</script>
+<script>
+(function () {
+  // Paste your Formspree endpoint here (see setup steps), e.g. 'https://formspree.io/f/abcdwxyz'
+  var FORM_ENDPOINT = 'https://formspree.io/f/mnpvpdyk';
+  var f = document.getElementById('thoughtForm'), msg = document.getElementById('tfMsg'), st = document.getElementById('tfStatus'), btn = document.getElementById('tfSend');
+  msg.addEventListener('input', function () { document.getElementById('tfCount').textContent = msg.value.length; });
+  function say(t, c) { st.textContent = t; st.className = 'text-sm ' + c; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!msg.value.trim()) { say('Please write something first.', 'text-rose-300'); msg.focus(); return; }
+    btn.disabled = true; say('Sending...', 'text-slate-400');
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+      .then(function (r) { if (!r.ok) throw 0; f.reset(); document.getElementById('tfCount').textContent = 0; say('Received. Thank you for sharing this. \u2665', 'text-emerald-300'); })
+      .catch(function () { say('Something went wrong. Please try again.', 'text-rose-300'); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
